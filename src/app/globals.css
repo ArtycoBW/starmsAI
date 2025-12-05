@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-hero-bg: var(--hero-bg);
+  --color-hero-fg: var(--hero-fg);
+  --color-hero-particle: var(--hero-particle);
+  --color-hero-glow-primary: var(--hero-glow-primary);
+  --color-hero-glow-secondary: var(--hero-glow-secondary);
+  --color-hero-mask: var(--hero-mask);
+  --color-hero-card-bg: var(--hero-card-bg);
+  --color-hero-card-border: var(--hero-card-border);
+  --color-hero-card-fg: var(--hero-card-fg);
+  --color-hero-muted: var(--hero-muted);
+}
+
+:root {
+  --radius: 0.625rem;
+  
+  /* Светлая тема по умолчанию */
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(240 10% 10%);
+  --card: hsl(0 0% 98%);
+  --card-foreground: hsl(240 10% 10%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(240 10% 10%);
+  
+  /* Зеленая тема для акцентов */
+  --primary: hsl(142 76% 36%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(142 60% 45%);
+  --secondary-foreground: hsl(0 0% 100%);
+  
+  --muted: hsl(240 5% 96%);
+  --muted-foreground: hsl(240 4% 46%);
+  --accent: hsl(142 70% 50%);
+  --accent-foreground: hsl(0 0% 100%);
+  
+  --destructive: hsl(0 84.2% 60.2%);
+  --border: hsl(142 30% 85%);
+  --input: hsl(142 30% 85%);
+  --ring: hsl(142 76% 36%);
+  
+  --chart-1: hsl(142 80% 50%);
+  --chart-2: hsl(160 70% 45%);
+  --chart-3: hsl(180 70% 40%);
+  --chart-4: hsl(200 80% 50%);
+  --chart-5: hsl(30 90% 60%);
+  
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(240 10% 15%);
+  --sidebar-primary: hsl(142 76% 36%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 5% 96%);
+  --sidebar-accent-foreground: hsl(240 10% 10%);
+  --sidebar-border: hsl(142 30% 85%);
+  --sidebar-ring: hsl(142 76% 36%);
+  
+  --brand: hsl(142 76% 36%);
+  --brand-foreground: #ffffff;
+  --brand-soft: hsl(142 76% 95%);
+  --brand-indigo: #4f46e5;
+  --brand-blue: #2563eb;
+  --brand-rose: #e11d48;
+  --brand-orange: #f59e0b;
+  --brand-green: #16a34a;
+  --brand-teal: #0d9488;
+  
+  --hero-bg: #f8fffe;
+  --hero-fg: #0a0a0a;
+  --hero-particle: #22c55e;
+  --hero-glow-primary: #16a34a;
+  --hero-glow-secondary: #10b981;
+  --hero-mask: #f1f5f9;
+  --hero-card-bg: rgba(255, 255, 255, 0.9);
+  --hero-card-border: rgba(34, 197, 94, 0.4);
+  --hero-card-fg: #1e293b;
+  --hero-muted: #64748b;
+  
+  --cosmic-deep: hsl(142 15% 97%);
+  --cosmic-dark: hsl(142 10% 95%);
+  --cosmic-glow: hsl(142 76% 50%);
+  --cosmic-accent: hsl(142 70% 45%);
+  --cosmic-purple: hsl(270 70% 60%);
+  
+  --gradient-cosmic: linear-gradient(135deg, hsl(142 76% 92%), hsl(142 70% 88%));
+  --gradient-section: linear-gradient(180deg, hsl(0 0% 100%), hsl(142 15% 97%));
+  --shadow-glow: 0 0 40px hsla(142 76% 36% / 0.3);
+  --shadow-card: 0 10px 40px hsla(0 0% 0% / 0.08);
+}
+
+.dark {
+  --background: hsl(240 50% 3%);
+  --foreground: hsl(240 10% 97%);
+  --card: hsl(240 40% 7%);
+  --card-foreground: hsl(240 10% 97%);
+  --popover: hsl(240 40% 7%);
+  --popover-foreground: hsl(240 10% 97%);
+  
+  /* Зеленая тема для темного режима */
+  --primary: hsl(142 76% 45%);
+  --primary-foreground: hsl(240 10% 4%);
+  --secondary: hsl(142 60% 40%);
+  --secondary-foreground: hsl(240 10% 98%);
+  
+  --muted: hsl(240 25% 12%);
+  --muted-foreground: hsl(240 10% 70%);
+  --accent: hsl(142 70% 50%);
+  --accent-foreground: hsl(240 10% 98%);
+  
+  --destructive: hsl(0 80% 60%);
+  --border: hsl(142 30% 20%);
+  --input: hsl(142 30% 20%);
+  --ring: hsl(142 76% 45%);
+  
+  --chart-1: hsl(142 84% 55%);
+  --chart-2: hsl(160 80% 50%);
+  --chart-3: hsl(180 70% 45%);
+  --chart-4: hsl(200 90% 55%);
+  --chart-5: hsl(30 92% 64%);
+  
+  --sidebar: hsl(240 40% 6%);
+  --sidebar-foreground: hsl(240 10% 97%);
+  --sidebar-primary: hsl(142 76% 45%);
+  --sidebar-primary-foreground: hsl(240 10% 98%);
+  --sidebar-accent: hsl(240 30% 10%);
+  --sidebar-accent-foreground: hsl(240 10% 97%);
+  --sidebar-border: hsl(142 30% 20%);
+  --sidebar-ring: hsl(142 76% 45%);
+  
+  --hero-bg: #020014;
+  --hero-fg: #f9fafb;
+  --hero-particle: #22c55e;
+  --hero-glow-primary: #16a34a;
+  --hero-glow-secondary: #10b981;
+  --hero-mask: #020617;
+  --hero-card-bg: rgba(15, 23, 42, 0.9);
+  --hero-card-border: rgba(34, 197, 94, 0.4);
+  --hero-card-fg: #e2e8f0;
+  --hero-muted: #94a3b8;
+}
+
+:root[data-brand="indigo"] {
+  --brand: #4f46e5;
+  --brand-foreground: #ffffff;
+  --brand-soft: #eef2ff;
+}
+
+:root[data-brand="blue"] {
+  --brand: #2563eb;
+  --brand-foreground: #ffffff;
+  --brand-soft: #eff6ff;
+}
+
+:root[data-brand="rose"] {
+  --brand: #e11d48;
+  --brand-foreground: #ffffff;
+  --brand-soft: #fff1f2;
+}
+
+:root[data-brand="orange"] {
+  --brand: #f59e0b;
+  --brand-foreground: #111827;
+  --brand-soft: #fef3c7;
+}
+
+:root[data-brand="green"] {
+  --brand: #16a34a;
+  --brand-foreground: #ffffff;
+  --brand-soft: #dcfce7;
+}
+
+:root[data-brand="teal"] {
+  --brand: #0d9488;
+  --brand-foreground: #ffffff;
+  --brand-soft: #ccfbf1;
+}
+
+.ring-brand {
+  --tw-ring-color: var(--brand);
+}
+
+.bg-card-soft {
+  background: var(--card);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Зеленая обводка для карточек */
+.landing-root {
+  background: linear-gradient(
+    180deg,
+    var(--cosmic-deep) 0%,
+    var(--cosmic-dark) 50%,
+    var(--background) 100%
+  );
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.landing-root::before {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, hsla(142, 76%, 45%, 0.18), transparent 70%);
+  filter: blur(80px);
+  animation: landing-blob-move 22s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes landing-blob-move {
+  0% {
+    top: -10%;
+    left: -10%;
+    transform: scale(1);
+  }
+  25% {
+    top: 20%;
+    left: 80%;
+    transform: scale(1.2);
+  }
+  50% {
+    top: 70%;
+    left: 70%;
+    transform: scale(0.9);
+  }
+  75% {
+    top: 60%;
+    left: 10%;
+    transform: scale(1.15);
+  }
+  100% {
+    top: -5%;
+    left: -5%;
+    transform: scale(1);
+  }
+}
+
+/* Зеленая обводка для всех карточек */
+.border-border {
+  border-color: hsl(142 76% 45%) !important;
+  border-width: 2px !important;
+}
+
+.hover\:border-primary\/50:hover,
+.hover\:border-primary\/60:hover {
+  border-color: hsl(142 76% 60%) !important;
+}
+
+@layer utilities {
+  .surface {
+    @apply bg-card text-card-foreground;
+  }
+  .surface-soft {
+    @apply bg-background text-foreground;
+  }
+  .muted-text {
+    @apply text-muted-foreground;
+  }
+  .panel {
+    @apply bg-card text-card-foreground border-2 border-[hsl(142,76%,45%)] rounded-xl;
+  }
+  .panel-soft {
+    @apply bg-background text-foreground border-2 border-[hsl(142,76%,45%)] rounded-xl;
+  }
+  .btn-outline {
+    @apply border-2 border-[hsl(142,76%,45%)] bg-background text-foreground hover:bg-accent hover:text-accent-foreground;
+  }
+}
